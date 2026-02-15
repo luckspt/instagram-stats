@@ -25,10 +25,10 @@ const getCellData = (day: number, hour: number) => {
 
 const getColor = (intensity: number) => {
   if (intensity === 0) return 'bg-muted'
-  if (intensity < 0.25) return 'bg-whatsapp/20'
-  if (intensity < 0.5) return 'bg-whatsapp/40'
-  if (intensity < 0.75) return 'bg-whatsapp/60'
-  return 'bg-whatsapp'
+  if (intensity < 0.25) return 'bg-instagram/20'
+  if (intensity < 0.5) return 'bg-instagram/40'
+  if (intensity < 0.75) return 'bg-instagram/60'
+  return 'bg-instagram'
 }
 
 const hoveredData = computed(() => {
@@ -93,10 +93,10 @@ const hoveredData = computed(() => {
               <span class="text-xs text-muted-foreground">Less</span>
               <div class="flex gap-0.5">
                 <div class="w-4 h-4 rounded-sm bg-muted" />
-                <div class="w-4 h-4 rounded-sm bg-whatsapp/20" />
-                <div class="w-4 h-4 rounded-sm bg-whatsapp/40" />
-                <div class="w-4 h-4 rounded-sm bg-whatsapp/60" />
-                <div class="w-4 h-4 rounded-sm bg-whatsapp" />
+                <div class="w-4 h-4 rounded-sm bg-instagram/20" />
+                <div class="w-4 h-4 rounded-sm bg-instagram/40" />
+                <div class="w-4 h-4 rounded-sm bg-instagram/60" />
+                <div class="w-4 h-4 rounded-sm bg-instagram" />
               </div>
               <span class="text-xs text-muted-foreground">More</span>
             </div>
@@ -108,7 +108,7 @@ const hoveredData = computed(() => {
             >
               <span class="font-semibold">{{ days[hoveredData.day] }} {{ hoveredData.hour }}:00</span>
               <span class="text-muted-foreground"> - </span>
-              <span class="text-whatsapp font-semibold">{{ hoveredData.count.toLocaleString() }}</span>
+              <span class="text-instagram font-semibold">{{ hoveredData.count.toLocaleString() }}</span>
               <span class="text-muted-foreground"> messages</span>
             </div>
           </div>

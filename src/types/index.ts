@@ -9,6 +9,7 @@ export interface PersonStats {
   deleted_count: number
   edited_count: number
   percentage: number
+  action_counts?: Record<string, number>
 }
 
 export interface MessageStats {
@@ -20,6 +21,7 @@ export interface MessageStats {
   total_links: number
   total_deleted: number
   total_edited: number
+  actions?: Record<string, number>
   by_person: PersonStats[]
   first_message_date: string
   last_message_date: string

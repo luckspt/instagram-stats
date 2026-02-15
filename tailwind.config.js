@@ -48,11 +48,11 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        whatsapp: {
-          DEFAULT: "#25D366",
-          dark: "#128C7E",
-          light: "#DCF8C6",
-          teal: "#075E54",
+        instagram: {
+          DEFAULT: "#E1306C",
+          dark: "#833AB4",
+          light: "#FFD7EB",
+          orange: "#F77737",
         },
       },
       borderRadius: {

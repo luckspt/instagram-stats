@@ -20,8 +20,8 @@ defineProps<Props>()
     <Card class="mb-6">
       <CardContent class="p-6">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-whatsapp/10 flex items-center justify-center">
-            <TrendingUp class="w-7 h-7 text-whatsapp" />
+          <div class="w-14 h-14 rounded-2xl bg-instagram/10 flex items-center justify-center">
+            <TrendingUp class="w-7 h-7 text-instagram" />
           </div>
           <div>
             <div class="text-3xl font-bold">
@@ -47,8 +47,8 @@ defineProps<Props>()
         <CardContent>
           <div class="space-y-4">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-whatsapp/10 flex items-center justify-center">
-                <MessageCircle class="w-5 h-5 text-whatsapp" />
+              <div class="w-10 h-10 rounded-xl bg-instagram/10 flex items-center justify-center">
+                <MessageCircle class="w-5 h-5 text-instagram" />
               </div>
               <div>
                 <div class="text-2xl font-bold">
@@ -86,7 +86,7 @@ defineProps<Props>()
           <!-- Growth indicators -->
           <div class="mt-4 pt-4 border-t">
             <div class="text-xs text-muted-foreground">
-              <span class="text-whatsapp font-medium">
+              <span class="text-instagram font-medium">
                 +{{ formatNumber(prediction.predicted_messages - currentStats.total_messages) }}
               </span>
               messages from now

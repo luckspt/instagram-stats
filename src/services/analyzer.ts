@@ -139,7 +139,10 @@ export class ChatAnalyzer {
       linkCount: number
       deletedCount: number
       editedCount: number
+      actionCounts?: Map<string, number>
     }> = new Map()
+
+    const actionTotals: Map<string, number> = new Map()
 
     for (const msg of this.messages) {
       let stats = statsByPerson.get(msg.sender)
@@ -165,6 +168,11 @@ export class ChatAnalyzer {
       if (msg.isMedia) stats.mediaCount++
       if (msg.isDeleted) stats.deletedCount++
       if (msg.isEdited) stats.editedCount++
+      if (msg.action) {
+        stats.actionCounts = stats.actionCounts || new Map()
+        stats.actionCounts.set(msg.action, (stats.actionCounts.get(msg.action) || 0) + 1)
+        actionTotals.set(msg.action, (actionTotals.get(msg.action) || 0) + 1)
+      }
     }
 
     const totalMessages = this.messages.length
@@ -181,6 +189,7 @@ export class ChatAnalyzer {
         link_count: stats.linkCount,
         deleted_count: stats.deletedCount,
         edited_count: stats.editedCount,
+        action_counts: stats.actionCounts ? Object.fromEntries(stats.actionCounts) : {},
         percentage: totalMessages > 0 ? Math.round((stats.messageCount / totalMessages) * 10000) / 100 : 0,
       })
     }
@@ -201,6 +210,7 @@ export class ChatAnalyzer {
       total_links: personStats.reduce((acc, s) => acc + s.link_count, 0),
       total_deleted: personStats.reduce((acc, s) => acc + s.deleted_count, 0),
       total_edited: personStats.reduce((acc, s) => acc + s.edited_count, 0),
+      actions: Object.fromEntries(actionTotals),
       by_person: personStats,
       first_message_date: firstDate.toISOString(),
       last_message_date: lastDate.toISOString(),
@@ -467,14 +477,27 @@ export class ChatAnalyzer {
     let totalWords = 0
 
     const wordPattern = /\b\w+\b/g
+    // Build a set of participant name tokens to exclude from top-words
+    const participantTokens = new Set<string>()
+    for (const p of this.participants) {
+      const lower = p.toLowerCase()
+      participantTokens.add(lower)
+      for (const t of lower.split(/\W+/).filter(Boolean)) participantTokens.add(t)
+    }
 
     for (const msg of this.messages) {
-      if (msg.isMedia || msg.isDeleted) continue
+      // Exclude media and deleted messages and any message that contains a share (actionTarget)
+      // — shares often contain long captions or usernames that should not pollute top-words.
+      if (msg.isMedia || msg.isDeleted || (msg as any).actionTarget) continue
 
       const words = msg.content.toLowerCase().match(wordPattern) || []
       for (const word of words) {
         // Filter short words and stop words
         if (word.length >= CONFIG.minWordLength && !CONFIG.stopWords.has(word)) {
+          // Exclude participant name tokens and likely usernames (contain underscore)
+          if (participantTokens.has(word)) continue
+          if (word.includes('_')) continue
+          if (word.startsWith('http')) continue
           let data = wordCounts.get(word)
           if (!data) {
             data = { total: 0, byPerson: new Map() }

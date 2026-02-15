@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { 
-  MessageCircle, Type, Smile, Image, Link, Trash2, Edit3, Calendar
+  MessageCircle, Type, Smile, Image, Link, Trash2, Edit3, Calendar, Video
 } from 'lucide-vue-next'
 import { Card, CardContent, AnimatedNumber } from '@/components/ui'
 import type { MessageStats } from '@/types'
@@ -16,8 +16,8 @@ const statCards = [
     label: 'Total Messages', 
     value: props.stats.total_messages, 
     icon: MessageCircle,
-    color: 'text-whatsapp',
-    bg: 'bg-whatsapp/10'
+    color: 'text-instagram',
+    bg: 'bg-instagram/10'
   },
   { 
     label: 'Total Words', 
@@ -47,26 +47,26 @@ const statCards = [
     color: 'text-cyan-500',
     bg: 'bg-cyan-500/10'
   },
+  {
+    label: 'Reels Shared',
+    value: (props.stats.actions && (props.stats.actions.reel || props.stats.actions.reels)) || 0,
+    icon: Video,
+    color: 'text-pink-500',
+    bg: 'bg-pink-500/10'
+  },
+  {
+    label: 'Posts Shared',
+    value: (props.stats.actions && (props.stats.actions.post || props.stats.actions.p)) || 0,
+    icon: Image,
+    color: 'text-purple-600',
+    bg: 'bg-purple-600/10'
+  },
   { 
     label: 'Days Chatting', 
     value: props.stats.total_days, 
     icon: Calendar,
     color: 'text-orange-500',
     bg: 'bg-orange-500/10'
-  },
-  { 
-    label: 'Deleted', 
-    value: props.stats.total_deleted, 
-    icon: Trash2,
-    color: 'text-red-500',
-    bg: 'bg-red-500/10'
-  },
-  { 
-    label: 'Edited', 
-    value: props.stats.total_edited, 
-    icon: Edit3,
-    color: 'text-gray-500',
-    bg: 'bg-gray-500/10'
   },
 ]
 </script>

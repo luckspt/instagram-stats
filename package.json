@@ -1,6 +1,6 @@
 {
   "name": "instagram-stats",
-  "private": true,
+  "private": true,  
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -19,7 +19,9 @@
     "tailwindcss-animate": "^1.0.7",
     "vue": "^3.4.21",
     "vue-echarts": "^8.0.1",
-    "vue-router": "^4.3.0"
+    "vue-router": "^4.3.0",
+    "jszip": "^3.10.1",
+    "@zip.js/zip.js": "2.8.20"
   },
   "devDependencies": {
     "@types/node": "^20.11.24",

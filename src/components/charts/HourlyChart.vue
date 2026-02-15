@@ -71,7 +71,7 @@ const chartOptions = computed<EChartsOption>(() => ({
       return {
         value: h.count,
         itemStyle: {
-          color: `hsla(142, 69%, 58%, ${0.3 + intensity * 0.7})`,
+          color: `hsla(339, 69%, 58%, ${0.3 + intensity * 0.7})`,
           borderRadius: [4, 4, 0, 0]
         }
       }
@@ -95,7 +95,7 @@ const peakHour = computed(() => {
     <CardHeader>
       <CardTitle>Activity by Hour</CardTitle>
       <p class="text-sm text-muted-foreground">
-        Peak activity at <span class="font-semibold text-whatsapp">{{ peakHour?.hour }}:00</span>
+        Peak activity at <span class="font-semibold text-instagram">{{ peakHour?.hour }}:00</span>
       </p>
     </CardHeader>
     <CardContent>

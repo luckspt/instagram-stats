@@ -5,7 +5,7 @@ import { use } from 'echarts/core'
 import { PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { Card, CardHeader, CardTitle, CardContent, AnimatedNumber, Progress } from '@/components/ui'
+import { Card, CardHeader, CardTitle, CardContent, AnimatedNumber, Progress, Badge } from '@/components/ui'
 import { getPersonColor, getPersonBgColor, getPersonTextColor, formatNumber } from '@/lib/utils'
 import type { MessageStats } from '@/types'
 import type { EChartsOption } from 'echarts'
@@ -175,9 +175,22 @@ const chartOptions = computed<EChartsOption>(() => ({
                   </div>
                 </div>
               </div>
-              
+
               <div class="mt-3">
-                <Progress :value="person.percentage" :max="100" />
+                <div class="text-sm text-muted-foreground mb-2">Actions</div>
+                <div class="flex gap-2 flex-wrap">
+                  <template v-if="person.action_counts">
+                    <span v-for="([action, cnt]) in Object.entries(person.action_counts).sort((a,b)=>b[1]-a[1])" :key="action" class="flex items-center gap-2 text-xs px-2 py-1 rounded-full bg-muted/40">
+                      <span class="font-medium capitalize">{{ action.replace(/_/g,' ') }}</span>
+                      <AnimatedNumber :value="cnt as number" :duration="600" />
+                    </span>
+                  </template>
+                  <span v-else class="text-xs text-muted-foreground">No actions</span>
+                </div>
+
+                <div class="mt-3">
+                  <Progress :value="person.percentage" :max="100" />
+                </div>
               </div>
             </div>
           </div>

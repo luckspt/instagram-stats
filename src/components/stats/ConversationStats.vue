@@ -76,8 +76,8 @@ const chartOptions = computed<EChartsOption>(() => ({
       <Card hoverable>
         <CardContent class="p-6">
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center">
-              <MessageSquare class="w-6 h-6 text-whatsapp" />
+            <div class="w-12 h-12 rounded-xl bg-instagram/10 flex items-center justify-center">
+              <MessageSquare class="w-6 h-6 text-instagram" />
             </div>
             <div>
               <div class="text-3xl font-bold">

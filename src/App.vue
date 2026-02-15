@@ -2,8 +2,8 @@
   <div class="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
     <!-- Background decoration -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-40 -right-40 w-80 h-80 bg-whatsapp/10 rounded-full blur-3xl animate-pulse-soft" />
-      <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-whatsapp/5 rounded-full blur-3xl animate-pulse-soft" style="animation-delay: 1s" />
+      <div class="absolute -top-40 -right-40 w-80 h-80 bg-instagram/10 rounded-full blur-3xl animate-pulse-soft" />
+      <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-instagram/5 rounded-full blur-3xl animate-pulse-soft" style="animation-delay: 1s" />
     </div>
     
     <!-- Main content -->

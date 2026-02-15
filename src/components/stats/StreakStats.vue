@@ -62,11 +62,11 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
       <Card hoverable class="overflow-hidden">
         <CardContent class="p-6">
           <div class="flex items-center gap-4 mb-4">
-            <div class="w-14 h-14 rounded-2xl bg-whatsapp/10 flex items-center justify-center">
-              <Award class="w-7 h-7 text-whatsapp" />
+            <div class="w-14 h-14 rounded-2xl bg-instagram/10 flex items-center justify-center">
+              <Award class="w-7 h-7 text-instagram" />
             </div>
           </div>
-          <div class="text-4xl font-bold text-whatsapp mb-1">
+          <div class="text-4xl font-bold text-instagram mb-1">
             <AnimatedNumber :value="data.longest_streak.length" />
             <span class="text-lg font-normal text-muted-foreground ml-1">days</span>
           </div>
@@ -125,7 +125,7 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
         <div class="flex items-center gap-2">
           <button
             class="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg transition-colors"
-            :class="streakSortMode === 'length' ? 'bg-whatsapp/10 text-whatsapp' : 'bg-muted text-muted-foreground hover:text-foreground'"
+            :class="streakSortMode === 'length' ? 'bg-instagram/10 text-instagram' : 'bg-muted text-muted-foreground hover:text-foreground'"
             @click="streakSortMode = 'length'"
           >
             <Award class="w-4 h-4" />
@@ -133,7 +133,7 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
           </button>
           <button
             class="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg transition-colors"
-            :class="streakSortMode === 'chronological' ? 'bg-whatsapp/10 text-whatsapp' : 'bg-muted text-muted-foreground hover:text-foreground'"
+            :class="streakSortMode === 'chronological' ? 'bg-instagram/10 text-instagram' : 'bg-muted text-muted-foreground hover:text-foreground'"
             @click="streakSortMode = 'chronological'"
           >
             <Calendar class="w-4 h-4" />
@@ -147,12 +147,12 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
             v-for="(streak, index) in displayedStreaks" 
             :key="`${streak.start_date}-${streak.end_date}`"
             class="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors"
-            :class="{ 'bg-whatsapp/5 border border-whatsapp/20': streak.length === longestStreakLength }"
+            :class="{ 'bg-instagram/5 border border-instagram/20': streak.length === longestStreakLength }"
           >
             <!-- Rank -->
             <div 
               class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-              :class="streak.length === longestStreakLength ? 'bg-whatsapp/20 text-whatsapp' : 'bg-muted text-muted-foreground'"
+              :class="streak.length === longestStreakLength ? 'bg-instagram/20 text-instagram' : 'bg-muted text-muted-foreground'"
             >
               {{ index + 1 }}
             </div>
@@ -167,7 +167,7 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
                   v-if="streak.length === longestStreakLength"
                   text="Longest"
                   size="sm"
-                  class="bg-whatsapp/10 text-whatsapp ring-0"
+                  class="bg-instagram/10 text-instagram ring-0"
                 />
                 <Badge 
                   v-if="streak.start_date === allStreaks[allStreaks.length - 1]?.start_date && data.current_streak > 0"
@@ -185,7 +185,7 @@ const longestStreakLength = computed(() => props.data.longest_streak?.length ?? 
             <div class="w-32 h-2 bg-muted rounded-full overflow-hidden flex-shrink-0 hidden sm:block">
               <div 
                 class="h-full rounded-full transition-all duration-1000"
-                :class="streak.length === longestStreakLength ? 'bg-whatsapp' : 'bg-orange-400'"
+                :class="streak.length === longestStreakLength ? 'bg-instagram' : 'bg-orange-400'"
                 :style="{ width: `${(streak.length / longestStreakLength) * 100}%` }"
               />
             </div>

@@ -78,16 +78,16 @@ const chartOptions = computed<EChartsOption>(() => ({
     symbol: 'circle',
     symbolSize: 8,
     itemStyle: {
-      color: 'hsl(142, 69%, 58%)',
+      color: 'hsl(339, 69%, 58%)',
       borderColor: '#fff',
       borderWidth: 2
     },
     lineStyle: {
-      color: 'hsl(142, 69%, 58%)',
+      color: 'hsl(339, 69%, 58%)',
       width: 3
     },
     areaStyle: {
-      color: 'hsla(142, 69%, 58%, 0.1)'
+      color: 'hsla(339, 69%, 58%, 0.1)'
     },
     emphasis: {
       scale: true,
@@ -121,7 +121,7 @@ const trend = computed(() => {
         <span 
           :class="[
             'font-semibold',
-            trend === 'increasing' ? 'text-whatsapp' : 
+            trend === 'increasing' ? 'text-instagram' : 
             trend === 'decreasing' ? 'text-orange-500' : 'text-blue-500'
           ]"
         >

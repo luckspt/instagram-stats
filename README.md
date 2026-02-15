@@ -1,6 +1,6 @@
-# WhatsApp Chat Analyzer
+# Instagram Activity Analyzer
 
-A modern Vue 3 + TypeScript application for analyzing and visualizing WhatsApp chat exports. **All processing is done locally in your browser** - your chat data never leaves your device.
+A modern Vue 3 + TypeScript application for analyzing and visualizing Instagram activity exports. **All processing is done locally in your browser** - your data never leaves your device.
 
 ## Features
 
@@ -44,15 +44,13 @@ The application will be available at `http://localhost:5173`
 
 ## How to Use
 
-1. Export your WhatsApp chat:
-   - Open WhatsApp on your phone
-   - Go to the chat you want to analyze
-   - Tap the menu (⋮) → More → Export chat
-   - Choose "Without media" for faster processing
-   - Save the `.txt` file
+1. Download your Instagram data (messages):
+
+- Open Instagram and request your data (Settings → Security → Download Data)
+- When you receive the ZIP file by email, download it to your computer
+- Upload the ZIP here (the app will stream and parse messages)
 
 2. Open the application and upload your chat export file
-
 3. Explore your chat statistics!
 
 ## Project Structure
@@ -60,7 +58,7 @@ The application will be available at `http://localhost:5173`
 ```
 frontend/
 ├── public/
-│   └── whatsapp.svg
+│   └── instagram.svg
 ├── src/
 │   ├── assets/
 │   │   └── index.css          # Global styles & Tailwind
@@ -83,7 +81,7 @@ frontend/
 │   ├── lib/
 │   │   └── utils.ts           # Utility functions
 │   ├── services/              # Chat parsing & analysis
-│   │   ├── parser.ts          # WhatsApp export parser
+│   │   ├── parser.ts          # Parsers (WhatsApp + Instagram)
 │   │   ├── analyzer.ts        # Statistical analysis
 │   │   └── index.ts
 │   ├── types/

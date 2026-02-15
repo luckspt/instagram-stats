@@ -25,7 +25,7 @@ const percentage = Math.min(100, Math.max(0, (props.value / props.max) * 100))
       )"
     >
       <div
-        class="h-full bg-gradient-to-r from-whatsapp to-whatsapp-dark rounded-full transition-all duration-1000 ease-out"
+        class="h-full bg-gradient-to-r from-instagram to-instagram-dark rounded-full transition-all duration-1000 ease-out"
         :style="{ width: `${percentage}%` }"
       />
     </div>

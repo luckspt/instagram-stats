@@ -42,7 +42,7 @@ export function formatDate(dateStr: string): string {
 }
 
 const PERSON_COLORS = [
-  'hsl(142, 69%, 58%)', // WhatsApp green
+  'hsl(333, 81%, 55%)', // Instagram accent
   'hsl(262, 83%, 58%)', // Purple
   'hsl(24, 95%, 53%)',  // Orange
   'hsl(199, 89%, 48%)', // Blue
@@ -51,7 +51,7 @@ const PERSON_COLORS = [
 ]
 
 const PERSON_BG_COLORS = [
-  'bg-whatsapp/10',
+  'bg-instagram/10',
   'bg-purple-500/10',
   'bg-orange-500/10',
   'bg-blue-500/10',
@@ -60,7 +60,7 @@ const PERSON_BG_COLORS = [
 ]
 
 const PERSON_TEXT_COLORS = [
-  'text-whatsapp',
+  'text-instagram',
   'text-purple-500',
   'text-orange-500',
   'text-blue-500',
